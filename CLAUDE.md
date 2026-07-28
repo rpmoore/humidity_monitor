@@ -54,6 +54,10 @@ docker run --rm -v "$PWD/docs":/data:ro rpmoore/okf-lint /data              # li
 docker run --rm -v "$PWD/docs":/data --user "$(id -u):$(id -g)" rpmoore/okf-lint fmt /data  # autofix
 ```
 
+CI pins the image to a specific digest (see `.github/workflows/okf-lint.yml`)
+for reproducibility; bump that digest when picking up a new `okf-lint`
+release (currently v0.2.0, needed for the `okf_version: "0.2"` bundle).
+
 **When researching this codebase, read the `docs/` OKF bundle first** —
 `docs/index.md` for the map, then `docs/firmware.md`, `docs/hardware.md`,
 `docs/build.md` — before diving into `src/main.rs`. It's the curated summary

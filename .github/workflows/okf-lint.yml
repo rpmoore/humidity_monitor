@@ -18,4 +18,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run okf-lint against docs/
-        run: docker run --rm -v "$PWD/docs":/data:ro rpmoore/okf-lint /data
+        run: |
+          docker run --rm -v "$PWD/docs":/data:ro \
+            rpmoore/okf-lint@sha256:5d653a1fc2bd6d007cfc181205de9fc1d1acd6874360b53688cbc4a7fc9da333 \
+            /data

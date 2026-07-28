@@ -25,7 +25,7 @@ tags: [build, cargo, picotool, ci]
 
 The [Raspberry Pi Pico VS Code extension][pico-ext] provides equivalent
 `Compile Project` and `Run Project` tasks in `.vscode/tasks.json` that wrap
-the same `cargo`/`picotool` calls. See the [Firmware Overview](/firmware.md)
+the same `cargo`/`picotool` calls. See the [Firmware Overview](firmware.md)
 for what the resulting binary does at runtime.
 
 [pico-ext]: https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico

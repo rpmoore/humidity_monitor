@@ -13,7 +13,7 @@ The firmware is a `no_std` async Rust program built on
 boot it:
 
 1. Brings up the CYW43 wireless chip and turns its GPIO0 (the onboard LED) on
-   as a "running" indicator. See [Hardware Wiring](/hardware.md) for why the
+   as a "running" indicator. See [Hardware Wiring](hardware.md) for why the
    LED requires the wireless chip at all.
 2. Initializes a bit-banged SPI bus for a 74HC595 shift register and an
    open-drain pin for a DHT11 sensor.
@@ -25,13 +25,13 @@ boot it:
 ## `humidity_to_led_mask(humidity_percent: u8) -> u8`
 
 Quantizes a 0-100 humidity percentage into a bar-graph mask for the 8 shift
-register outputs: 8 bits set at 100%, 1 bit set at ~10%, and no bits set below
-~6%.
+register outputs by rounding to the nearest 1/8th of 100% (~12.5% per LED):
+the first LED lights at 7% humidity, and all 8 light at 100%.
 
 ## `init_shift_register(...) -> ShiftRegister<...>`
 
 Constructs the 74HC595 driver over the bit-banged SPI bus, with the latch,
-`~OE`, and `~CLR` pins wired per [Hardware Wiring](/hardware.md).
+`~OE`, and `~CLR` pins wired per [Hardware Wiring](hardware.md).
 
 ## `init_dht11(data_pin) -> Dht11<...>`
 

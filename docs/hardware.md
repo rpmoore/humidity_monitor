@@ -26,5 +26,5 @@ instead of real SPI hardware.
 
 The onboard LED is wired to GPIO0 of the CYW43 wireless chip rather than a
 regular Pico pin, so it can only be controlled by loading the chip's firmware
-and driving it over a PIO-emulated SPI bus. See the [Firmware Overview](/firmware.md)
+and driving it over a PIO-emulated SPI bus. See the [Firmware Overview](firmware.md)
 for how that's brought up.
