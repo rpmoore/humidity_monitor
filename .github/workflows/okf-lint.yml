@@ -1,0 +1,21 @@
+name: OKF Lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/okf-lint.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - ".github/workflows/okf-lint.yml"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run okf-lint against docs/
+        run: docker run --rm -v "$PWD/docs":/data:ro rpmoore/okf-lint /data
